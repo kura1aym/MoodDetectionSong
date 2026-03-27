@@ -1,0 +1,117 @@
+.library {
+    padding: 15px;
+    background-color: var(--component-color);
+    border-radius: 5px;
+    color: white;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.library-search-bar {
+    width: 100%;
+    background-color: #f1f1f1;
+    color: #000c16;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: none;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+}
+
+.song-list-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+.song-list-container ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.song-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f1f1;
+    color: #000c16;
+    cursor: pointer;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    
+}
+.song-action-button {
+    font-size: 20px;
+    color: #4CAF50;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.song-action-button:hover {
+    color: #388E3C;
+}
+
+.song-item:hover {
+    background-color: #b2dfdb; 
+}
+
+.song-item:active {
+    transform: scale(0.98); 
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.song-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 3px; 
+}
+
+.status-indicator.processed {
+    background-color: #4caf50; 
+}
+
+.status-indicator.unprocessed {
+    background-color: #f44336; 
+}
+
+
+.pencilButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pencilButton:hover {
+    transform: scale(1.1); /* Slight zoom effect */
+}
+
+.pencilImage {
+    width: 20px; /* Adjust size */
+    height: 20px;
+    display: inline-block;
+}

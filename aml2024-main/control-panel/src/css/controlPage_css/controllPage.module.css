@@ -1,0 +1,175 @@
+.container {
+    display: grid;
+    grid-template-columns: 0.7fr 1.7fr 0.6fr;
+    grid-template-rows: 1.9fr 1.4fr 0.3fr 0.4fr;
+    gap: 10px;
+    grid-template-areas:
+        "library visualization waitingList"
+        "library visualization waitingList"
+        "library visualization uploadSong"
+        "control control control";
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--base-color);
+}
+
+.containerSongOverview {
+    display: grid;
+    grid-template-columns: 0.7fr 1.7fr 0.6fr;
+    grid-template-rows: 1.9fr 1.4fr 0.3fr 0.4fr;
+    gap: 10px;
+    grid-template-areas:
+        "library visualization waitingList"
+        "library songOverview waitingList"
+        "library songOverview uploadSong"
+        "control control control";
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--base-color);
+
+}
+
+.containerVisualizationConfigurator {
+    display: grid;
+    grid-template-columns: 0.7fr 1.7fr 0.6fr;
+    grid-template-rows: 1.9fr 1.4fr 0.3fr 0.4fr;
+    gap: 10px;
+    grid-template-areas:
+        "library visualization waitingList"
+        "library visualizationConfigurator waitingList"
+        "library visualizationConfigurator uploadSong"
+        "control control control";
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--base-color);
+
+}
+
+.library {
+    grid-area: library;
+    background-color: var(--base-color);
+}
+
+.visualization {
+    grid-area: visualization;
+    padding: 15px;
+    background-color: var(--component-color);
+    border-radius: 5px;
+}
+
+.waitingList {
+    grid-area: waitingList;
+    background-color: var(--component-color);
+    border-radius: 5px;
+}
+
+.uploadSong {
+    grid-area: uploadSong;
+    background-color: var(--component-color);
+    border-radius: 5px;
+}
+
+.control {
+    grid-area: control;
+    display: flex;
+    flex-direction: column; /* Ändern Sie die Richtung zu Spalte */
+    justify-content: flex-start; /* Elemente gleichmäßig verteilen */
+    align-items: center; /* Elemente vertikal zentrieren */
+    gap: 10px; /* Optional: Abstand zwischen den Elementen */
+    width: 100%; /* Stelle sicher, dass die Breite 100% beträgt */
+    height: 100%; /* Stelle sicher, dass die Höhe 100% beträgt */
+    padding-bottom: 0; /* Füge dies hinzu, um sicherzustellen, dass kein zusätzlicher Abstand unten ist */
+}
+
+.songOverview {
+    grid-area: songOverview;
+    
+}
+
+.listBox {
+    display: block;
+    flex-direction: column;
+    position: absolute;
+    background-color: white;
+    width: 40%;
+    margin-left: 400px;
+    top: -10px;
+    border-radius: 8px;
+}
+
+.listItem {
+    padding: 8px 0;
+    margin-bottom: 5px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.listItem:hover {
+    background-color: #f0f0f0;
+}
+
+.selected {
+    background-color: #d0eaff;
+    color: #0056b3;
+}
+.listBox li{
+    padding: 8px 0;
+    margin-bottom: 5px;
+    list-style-type: none;
+    background-image: url("music_note.png");
+    background-repeat: no-repeat;
+    background-position: 0 7px;
+    background-size: 20px 20px;
+    padding-left: 25px;
+}
+
+.toggleButtons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.toggleButtons button {
+    padding: 10px 20px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.toggleButtons button:hover {
+    background-color: #ddd;
+}
+
+.toggleButtons .activeButton {
+    background-color: #4caf50;
+    color: white;
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.audioControlContainer {
+    width: 100%; /* Stelle sicher, dass die Breite 100% beträgt */
+    margin-top: 10px;
+    border-radius: 5px; /* Optional: Abstand nach oben hinzufügen */
+}
+
+.buttonContainer {
+    display: flex;
+    gap: 10px; /* Optional: Abstand zwischen den Buttons */
+}

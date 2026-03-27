@@ -1,0 +1,91 @@
+.waitingListContainer {
+    padding: 15px;
+    background-color: var(--color-primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.songItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f1f1;
+    cursor: pointer;
+    color: #333;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.songItem:hover {
+    background-color: #b2dfdb;
+}
+
+.songDetails {
+    display: flex;
+    flex-direction: column;
+}
+
+.songName {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.emptyListMessage {
+    text-align: center;
+    font-size: 1.1rem;
+    color: black;
+    background-color: white;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+.songActions {
+    display: flex;
+    gap: 10px; /* Space between the pencil and X button */
+    align-items: center;
+}
+
+.pencilButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pencilButton:hover {
+    transform: scale(1.1); /* Slight zoom effect */
+}
+
+.pencilImage {
+    width: 20px; /* Adjust size */
+    height: 20px;
+    display: inline-block;
+}
+
+.actionButton {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.actionButton:hover {
+    background-color: #388E3C;
+    transform: scale(1.1);
+}

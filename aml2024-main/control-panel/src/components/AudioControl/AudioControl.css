@@ -1,0 +1,105 @@
+.frame {
+    align-items: center;
+    width: 100%;
+    height: 100%; /* Ändere dies zu 100%, um die volle Höhe einzunehmen */
+    background-color: #ffffff66;
+    display: flex;
+    gap: 30px;
+    padding: 10px 30px;
+    position: relative;
+    box-sizing: border-box; /* Füge dies hinzu, um sicherzustellen, dass Padding und Border in der Höhe enthalten sind */
+}
+
+.songCard {
+    align-items: center;
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 20px;
+    position: relative;
+}
+
+.songInfo {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    width: 200px;
+}
+
+.songName {
+    display: -webkit-box; /* Fallback for Webkit-based browsers */
+    display: box; /* Standard property */
+    -webkit-box-orient: vertical; /* Fallback for Webkit-based browsers */
+    box-orient: vertical; /* Standard property */
+    -webkit-line-clamp: 1; /* Fallback for Webkit-based browsers */
+    line-clamp: 1; /* Standard property */
+    overflow: hidden; /* Ensure the text is clipped */
+    text-overflow: ellipsis; /* Add ellipsis for overflowed text */
+    align-self: stretch;
+    color: rgba(18, 18, 18, 1);
+    font-family: "Montserrat-Medium", Helvetica;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: normal;
+    margin-top: -1.00px;
+    position: relative;
+    font-weight: bold;
+}
+
+.audioControl {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    flex-grow: 1;
+    position: relative;
+}
+
+.iconInstanceNode {
+    height: 20px;
+    position: relative;
+    width: 30px;
+}
+
+.progressBar {
+    align-items: center;
+    align-self: stretch;
+    display: flex;
+    gap: 12px;
+    position: relative;
+    width: 100%;
+}
+
+.audioDuration {
+    color: rgba(18, 18, 18, 1);
+    font-family: "Montserrat-Medium", Helvetica;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: normal;
+    position: relative;
+    width: 180px;
+}
+
+.volumeControl {
+    align-items: center;
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 20px;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.musicProgressBar {
+    width: 100%;
+    outline: none;
+    height: 5px;
+    border-radius: 2px;
+}
+
+.div {
+    display: flex;
+    padding: 0 0 5px 0;
+}

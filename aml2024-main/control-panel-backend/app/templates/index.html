@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload and Retrieve Song/Video</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3270d2;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2f7ce8;
+        }
+        .message {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Upload and Retrieve Song/Video</h2>
+
+    <h3>Upload a Song or Video</h3>
+    <form id="uploadForm">
+        <input type="text" id="teamNr" placeholder="Enter Team Number" title="Enter your team number" required>
+        <input type="text" id="songName" placeholder="Enter Song/Video Name" title="Enter the song or video name" required>
+        <input type="file" id="mediaFile" accept="audio/mp3, audio/mp4, video/mp4" title="Choose an MP3 or MP4 file" required>
+        <button type="submit">Upload Song/Video</button>
+    </form>
+
+    <h3>Retrieve a Song or Video</h3>
+<form id="retrieveForm">
+    <input type="text" id="retrieveTeamNr" placeholder="Enter Team Number" title="Enter your team number" required>
+    <input type="text" id="retrieveMediaName" placeholder="Enter Song/Video Name" title="Enter the song or video name" required>
+
+    <!-- Add label for the select dropdown -->
+    <label for="fileType">Choose file type (MP3 or MP4):</label>
+    <select id="fileType" required>
+        <option value="mp3">MP3</option>
+        <option value="mp4">MP4</option>
+    </select>
+
+    <button type="submit">Retrieve Song/Video</button>
+</form>
+
+
+    <div id="message"></div>
+    <div id="errorMessage" class="error"></div>
+
+</div>
+
+<script>
+    // Handle the upload form submission
+    document.getElementById("uploadForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+    
+        const formData = new FormData();
+        const teamNr = document.getElementById("teamNr").value;
+        const songName = document.getElementById("songName").value;
+        const mediaFile = document.getElementById("mediaFile").files[0];
+    
+        if (!mediaFile) {
+            document.getElementById("errorMessage").textContent = "Please select a file to upload.";
+            return;
+        }
+    
+        formData.append("team_nr", teamNr);
+        formData.append("song_name", songName);
+        formData.append("media_file", mediaFile);
+    
+        const fileType = mediaFile.type;
+        let type;
+        if (fileType === "audio/mp3" || fileType === "audio/mpeg") {
+            type = "mp3";
+        } else if (fileType === "video/mp4") {
+            type = "mp4";
+        } else {
+            document.getElementById("errorMessage").textContent = "Unsupported file type. Only MP3 or MP4 is allowed.";
+            return;
+        }
+    
+        formData.append("file_type", type);
+    
+        fetch("/store/media", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                document.getElementById("message").textContent = data.message;
+                document.getElementById("errorMessage").textContent = "";
+            } else {
+                document.getElementById("errorMessage").textContent = "Error: " + data.error;
+                document.getElementById("message").textContent = "";
+            }
+        })
+        .catch(error => {
+            console.error("Upload error:", error);
+            document.getElementById("errorMessage").textContent = "Failed to upload the song/video.";
+            document.getElementById("message").textContent = "";
+        });
+    });
+    
+    // Handle the retrieve form submission
+    document.getElementById("retrieveForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+    
+        const teamNr = document.getElementById("retrieveTeamNr").value;
+        const mediaName = document.getElementById("retrieveMediaName").value;
+        const fileType = document.getElementById("fileType").value;
+    
+        const url = `/get/${fileType}/${teamNr}/${mediaName}`;
+    
+        fetch(url, { method: "GET" })
+        .then(response => {
+            if (response.ok) {
+                return response.blob();
+            } else {
+                return response.json().then(data => {
+                    throw new Error(data.error || "Failed to retrieve the file.");
+                });
+            }
+        })
+        .then(blob => {
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = mediaName;
+            link.click();
+        })
+        .catch(error => {
+            console.error("Retrieve error:", error);
+            document.getElementById("errorMessage").textContent = error.message;
+            document.getElementById("message").textContent = "";
+        });
+    });
+    </script>
+    
+
+</body>
+</html>

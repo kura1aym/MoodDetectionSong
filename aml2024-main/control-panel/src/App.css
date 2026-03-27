@@ -1,0 +1,33 @@
+.App {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 20px;
+}
+.search{
+  display: flex;
+  position: relative;
+  margin: 50px auto;
+  width: 60%;
+}
+
+h1 {
+  margin: 10px;
+  font-size: 40px;
+  color: rgb(1, 1, 59);
+}
+
+ul li {
+  font-size: 20px;
+}
+
+/*CSS for Audio Control Component*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+:root {
+  --grey-100: rgba(218, 218, 218, 1);
+  --primary-1: #61DBFB;
+  --variable-collection-dark: rgba(18, 18, 18, 1);
+  --variable-collection-grey-600: rgba(142, 142, 142, 1);
+}
